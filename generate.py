@@ -5,7 +5,7 @@ if sys.argv[1]=='--demo':
 else:
     from google import genai
     client=genai.Client(api_key=os.environ['GEMINI_API_KEY'])
-    response=client.models.generate_content(model=os.getenv('GEMINI_MODEL','gemini-2.5-flash'),contents='Generate SauceDemo login test cases for: '+sys.argv[1]+'. Return JSON object with cases array; each case has user, password, outcome (success or error). Use only public demo accounts standard_user and locked_out_user, password secret_sauce. Include both outcomes.',config={'response_mime_type':'application/json'})
+    response=client.models.generate_content(model=os.getenv('GEMINI_MODEL','gemini-3.5-flash-lite'),contents='Generate SauceDemo login test cases for: '+sys.argv[1]+'. Return JSON object with cases array; each case has user, password, outcome (success or error). Use only public demo accounts standard_user and locked_out_user, password secret_sauce. Include both outcomes.',config={'response_mime_type':'application/json'})
     cases=json.loads(response.text)['cases']
 if not isinstance(cases,list) or not 0<len(cases)<=30: raise ValueError('Invalid cases')
 for c in cases:
