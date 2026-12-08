@@ -1,0 +1,23 @@
+name: Verify Gemini generation
+on: [push, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python generate.py --demo
+      - name: Generate live cases
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python generate.py 'Validate successful and locked user login'
+      - run: python -c "import json; assert {c['outcome'] for c in json.load(open('cases.json'))} == {'success','error'}"
+      - run: pytest -v test_generated.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generated-cases
+          path: cases.json

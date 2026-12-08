@@ -1,2 +1,2 @@
-# AI test case generator
-Install requirements. Run `python generate.py --demo` without credentials, or set OPENAI_API_KEY and OPENAI_MODEL and run `python generate.py 'Locked users cannot log in'`. Review generated cases before running `pytest test_generated.py`. Live LLM execution not verified.
+# Gemini AI test case generator
+Install requirements. Run `python generate.py --demo` without credentials, or set GEMINI_API_KEY and optionally GEMINI_MODEL (default gemini-2.5-flash), then run `python generate.py 'Validate successful and locked user login'`. Review generated cases before running `pytest test_generated.py`. GitHub Actions verifies live generation and executes the generated tests. Never commit credentials.
