@@ -1,0 +1,12 @@
+[
+  {
+    "user": "standard_user",
+    "password": "secret_sauce",
+    "outcome": "success"
+  },
+  {
+    "user": "locked_out_user",
+    "password": "secret_sauce",
+    "outcome": "error"
+  }
+]
